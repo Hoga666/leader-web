@@ -1,1 +1,417 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Haier Design | 音效</title><script src="https://cdn.tailwindcss.com"></script><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><style>:root{--brand-primary:#2283E2;--brand-light:#E5F0FF}*{box-sizing:border-box}body{font-family:Inter,-apple-system,sans-serif;background:#F5F7FA;color:#1D1D1F}.aura-background{position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 15% 10%,#C4E0FF,transparent 42%),radial-gradient(circle at 90% 90%,#E0E8FF,transparent 45%),#F4F7FB}.glass-panel{background:rgba(255,255,255,.66);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.65);box-shadow:0 8px 32px rgba(0,0,0,.04);border-radius:24px}.sidebar-nav-item{transition:.3s;border-left:3px solid transparent}.sidebar-nav-item.active{color:var(--brand-primary);font-weight:600;border-left-color:var(--brand-primary);background:linear-gradient(90deg,var(--brand-light),transparent)}.wave{height:180px;border-radius:18px;background:#08101B;display:flex;align-items:center;justify-content:center;gap:7px}.wave i{width:5px;height:22px;border-radius:8px;background:#168AFF;box-shadow:0 0 10px #168AFF;animation:wave 1.1s ease-in-out infinite}.wave i:nth-child(2),.wave i:nth-child(6){animation-delay:-.15s}.wave i:nth-child(3),.wave i:nth-child(5){animation-delay:-.3s}.wave i:nth-child(4){animation-delay:-.45s}@keyframes wave{0%,100%{height:18px;opacity:.4}50%{height:76px;opacity:1}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style></head><body><div class="aura-background"></div><header class="md:hidden glass-panel rounded-none fixed top-0 w-full z-50 p-4 flex justify-between"><b>Haier Design</b><button id="mobile-menu-btn">☰</button></header><div class="flex h-screen pt-16 md:pt-0"><aside id="sidebar" class="hidden md:flex flex-col w-72 h-full fixed glass-panel rounded-none z-40 overflow-y-auto" aria-hidden="true"></aside><div id="sidebar-backdrop" class="fixed inset-0 bg-black/20 z-30 hidden"></div><main id="main-content" class="flex-1 md:ml-72 p-6 md:p-12 lg:p-20 overflow-y-auto"><div class="max-w-5xl"><p class="text-xs font-bold tracking-[.18em] text-blue-600 uppercase mb-3">Sensory · Audio</p><h1 class="text-4xl font-bold mb-3">音效反馈</h1><p class="text-gray-500 leading-7 mb-9">以柔和、克制且可识别的声音表达操作、完成、提醒与故障，并与灯光及界面状态同步。</p><section class="glass-panel p-8"><h2 class="text-xl font-bold mb-2">声音基调</h2><p class="text-sm text-gray-500 mb-6">避免尖锐蜂鸣与持续高响度，优先使用短促、柔和的合成音。</p><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></section><div class="grid md:grid-cols-3 gap-5 mt-6"><article class="glass-panel p-6"><b>操作音</b><p class="text-sm text-gray-500 mt-3">40–120ms，确认轻量操作，不干扰连续任务。</p></article><article class="glass-panel p-6"><b>完成音</b><p class="text-sm text-gray-500 mt-3">上行双音，配合绿色完成灯光。</p></article><article class="glass-panel p-6"><b>警报音</b><p class="text-sm text-gray-500 mt-3">根据风险分级，并与橙色或红色灯光同步。</p></article></div></div></main></div><script src="haier-nav.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n-zh="Leader Design | 音效" data-i18n-en="Leader Design | Audio">Leader Design | 音效</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-primary: #EC6443;
+            --brand-light: #FFE5E0;
+            --brand-dark: #C4512F;
+            --text-main: #1D1D1F;
+            --text-secondary: #86868B;
+            --glass-bg: rgba(255, 255, 255, .6);
+            --glass-border: rgba(255, 255, 255, .4);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: #F5F7FA;
+            color: var(--text-main);
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* 无 blur、无雾动画：沿用 Leader 外壳 */
+        .aura-background {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            background: #f4f4f4;
+        }
+
+        .aura-blob {
+            position: absolute;
+            opacity: .6;
+            background: radial-gradient(closest-side, #e6e6e6 0%, rgba(230, 230, 230, .65) 45%, rgba(230, 230, 230, 0) 100%);
+        }
+
+        .aura-blob-1 {
+            top: -10%;
+            left: -10%;
+            width: 50vw;
+            height: 50vw;
+        }
+
+        .aura-blob-2 {
+            bottom: -20%;
+            right: -10%;
+            width: 60vw;
+            height: 60vw;
+        }
+
+        .aura-blob-3 {
+            top: 40%;
+            left: 60%;
+            width: 40vw;
+            height: 40vw;
+        }
+
+        .glass-panel {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, .04);
+            border-radius: 40px !important;
+        }
+
+        #sidebar, #sidebar.glass-panel {
+            background: var(--glass-bg) !important;
+            border-radius: 0 !important;
+        }
+
+        .leader-logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #EC6443;
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: bold;
+            border-radius: 8px;
+        }
+
+        .lang-btn {
+            transition: all .2s ease;
+            cursor: pointer;
+        }
+
+        .lang-btn:hover {
+            background: rgba(0, 0, 0, .05);
+        }
+
+        /* 滚动条 */
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(0, 0, 0, .10) transparent;
+        }
+
+        *::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+
+        *::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        *::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, .10);
+            border-radius: 10px;
+        }
+
+        *::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 0, 0, .20);
+        }
+
+        /* ===== 音效库 ===== */
+        .audio-library {
+            position: relative;
+        }
+
+        .audio-tablist {
+            display: flex;
+            gap: 32px;
+            border-bottom: 1px solid #EFEFF2;
+        }
+
+        .audio-tab {
+            flex: 0 0 auto;
+            min-width: 56px;
+            padding: 0 0 14px;
+            border-bottom: 2px solid transparent;
+            color: #86868B;
+            font-size: 14px;
+            font-weight: 500;
+            white-space: nowrap;
+            transition: color .2s, border-color .2s;
+        }
+
+        .audio-tab:hover,
+        .audio-tab[aria-selected="true"] {
+            color: #EC6443;
+        }
+
+        .audio-tab[aria-selected="true"] {
+            border-bottom-color: #EC6443;
+            font-weight: 600;
+        }
+
+        .audio-card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .audio-card {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            min-width: 0;
+            min-height: 184px;
+            padding: 24px;
+            border: 1px solid #EFEFF2;
+            border-radius: 28px;
+            background: rgba(255, 255, 255, .74);
+        }
+
+        .audio-card-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1D1D1F;
+        }
+
+        .audio-card-description {
+            color: #999999;
+        }
+
+        .audio-card-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-top: auto;
+        }
+
+        .audio-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            min-height: 40px;
+            padding: 8px 14px;
+            border: 1px solid #EFEFF2;
+            border-radius: 12px;
+            background: #fff;
+            color: #5A5A5F;
+            font-size: 13px;
+            font-weight: 600;
+            transition: background .2s, color .2s, border-color .2s;
+        }
+
+        .audio-action:hover {
+            background: #FBF6F5;
+            color: var(--brand-dark);
+            border-color: #F6B6A7;
+        }
+
+        .audio-action:disabled {
+            cursor: wait;
+            opacity: .65;
+        }
+
+        .audio-action-play {
+            background: #FFE5E0;
+            border-color: #F6B6A7;
+            color: var(--brand-dark);
+        }
+
+        .audio-action-play:hover {
+            background: #FFD9D1;
+            border-color: #EC6443;
+            color: var(--brand-dark);
+        }
+
+        .audio-action svg {
+            width: 16px;
+            height: 16px;
+            flex: none;
+        }
+
+        .audio-library :focus-visible {
+            outline: 2px solid #EC6443;
+            outline-offset: 3px;
+        }
+
+        /* ===== 蜂鸣音：频谱方块与表格 ===== */
+        .audio-tone-sequence { display:flex; flex-wrap:wrap; gap:6px; list-style:none; padding:0; margin:0; font-variant-numeric:tabular-nums; }
+        .audio-tone { display:grid; place-content:center; gap:2px; flex:0 0 48px; height:44px; padding:4px; border:1px solid #EFEFF2; border-radius:8px; background:#FBF6F5; color:#5A5A5F; font-size:11px; line-height:1.35; text-align:center; white-space:nowrap; }
+        .audio-tone strong { color:#C4512F; font-size:13px; }
+        .audio-table-wrap { border-radius:28px; overflow:hidden; border:1px solid #E1E7EE; background:rgba(255,255,255,.65); }
+        .audio-spec-table { width:100%; border-collapse:collapse; font-size:13px; line-height:1.7; }
+        .audio-spec-table th, .audio-spec-table td { text-align:left; padding:14px 18px; border-bottom:1px solid #E1E7EE; vertical-align:middle; }
+        .audio-spec-table thead th { font-weight:600; color:#596774; background:#FBF6F5; }
+        .audio-spec-table tbody tr:last-child > * { border-bottom:0; }
+        .audio-frequency-table { font-variant-numeric:tabular-nums; }
+        @media (max-width:767px) {
+            .audio-spec-table th, .audio-spec-table td { padding:10px 8px; }
+        }
+
+        @media (min-width:1280px) {
+            .audio-card-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width:1023px) {
+            .audio-card-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        @media (max-width:767px) {
+            .audio-layout {
+                padding-top: 98px;
+            }
+
+            .audio-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+    <div class="aura-background">
+        <div class="aura-blob aura-blob-1"></div>
+        <div class="aura-blob aura-blob-2"></div>
+        <div class="aura-blob aura-blob-3"></div>
+    </div>
+    <header class="md:hidden glass-panel rounded-none fixed top-0 w-full z-50 p-4 flex justify-between items-center">
+        <div class="flex items-center">
+            <div class="leader-logo-container w-10 h-10 mr-3 text-[14px]">Leader</div>
+            <h1 class="font-bold text-lg">Leader Design</h1>
+        </div>
+        <button id="mobile-menu-btn" class="p-2 bg-black/5 rounded-lg" aria-label="打开目录">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16">
+                </path>
+            </svg>
+        </button>
+    </header>
+    <div class="audio-layout flex h-screen pt-16 md:pt-0">
+        <aside id="sidebar"
+            class="hidden md:flex flex-col w-72 h-full fixed top-0 left-0 glass-panel rounded-none border-r border-white/50 z-40 overflow-y-auto"
+            aria-label="Leader Design 设计规范导航" aria-hidden="true"></aside>
+        <div id="sidebar-backdrop" class="fixed inset-0 bg-black/20 z-30 hidden md:hidden" aria-hidden="true"></div>
+        <main class="flex-1 md:ml-72 p-6 md:p-10 lg:p-12 overflow-y-auto h-full scroll-smooth" id="main-content">
+            <div class="max-w-[1200px] mx-auto pb-24">
+                <div class="hidden md:flex items-center justify-between mb-8">
+                    <a href="leader_os_design_system.html"
+                        class="px-4 py-2 bg-white/50 hover:bg-white/90 rounded-full transition-colors flex items-center text-gray-700 shadow-sm border border-gray-200/50">
+                        <span class="text-sm font-semibold" data-i18n-zh="返回主页" data-i18n-en="Back to Home">返回主页</span>
+                    </a>
+                    <button id="lang-toggle"
+                        class="lang-btn px-4 py-2 bg-white/50 hover:bg-white/90 rounded-full transition-colors flex items-center text-gray-700 shadow-sm border border-gray-200/50 text-sm font-semibold"
+                        data-lang="zh">
+                        <span id="lang-label">EN</span>
+                    </button>
+                </div>
+                <section class="mb-12">
+                    <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4 text-gray-900" data-i18n-zh="音效"
+                        data-i18n-en="Audio">音效</h1>
+                    <p class="text-lg text-gray-500 leading-relaxed"
+                        data-i18n-zh="以柔和、克制且可识别的声音表达操作、完成、提醒与故障，并与灯光及界面状态同步。"
+                        data-i18n-en="Use soft, restrained, recognizable sounds for actions, completion, alerts, and faults. Keep them in sync with lighting and on-screen states.">
+                        以柔和、克制且可识别的声音表达操作、完成、提醒与故障，并与灯光及界面状态同步。</p>
+                </section>
+                <div class="audio-library">
+                    <div class="audio-tablist mb-8 md:mb-12" role="tablist" aria-label="音效类型"
+                        data-i18n-aria-label-zh="音效类型" data-i18n-aria-label-en="Sound type">
+                        <button class="audio-tab" type="button" role="tab" id="speaker-tab"
+                            aria-controls="speaker-panel" aria-selected="true">
+                            <span data-i18n-zh="喇叭音" data-i18n-en="Speaker tones">喇叭音</span>
+                        </button>
+                        <!-- 蜂鸣音 Tab：待频谱数据（音符代码 + 时长）补充后恢复 -->
+                        <button class="audio-tab" type="button" role="tab" id="buzzer-tab" aria-controls="buzzer-panel"
+                            aria-selected="false" tabindex="-1">
+                            <span data-i18n-zh="蜂鸣音" data-i18n-en="Buzzer tones">蜂鸣音</span>
+                        </button>
+                    </div>
+                    <div id="speaker-panel" role="tabpanel" aria-labelledby="speaker-tab" tabindex="0">
+                        <div id="speaker-library"></div>
+                    </div>
+                    <div id="buzzer-panel" role="tabpanel" aria-labelledby="buzzer-tab" tabindex="0" hidden>
+                        <section class="glass-panel p-5 sm:p-6 md:p-8 mb-6">
+                            <h2 id="frequency-title" class="text-xl font-bold mb-2 text-gray-900" data-i18n-zh="频率对照标准表"
+                                data-i18n-en="Frequency Reference">频率对照标准表</h2>
+                            <p class="text-sm leading-6 text-gray-600 max-w-3xl"
+                                data-i18n-zh="每个交互音由一个或多个音符组成。下表列出各音符代码及其对应频率。"
+                                data-i18n-en="Each feedback sound consists of one or more notes. The table lists each note code and its frequency.">
+                                每个交互音由一个或多个音符组成。下表列出各音符代码及其对应频率。</p>
+                            <div class="mt-5 overflow-x-auto audio-table-wrap">
+                                <table class="audio-spec-table audio-frequency-table text-gray-600"
+                                    aria-labelledby="frequency-title">
+                                    <colgroup span="2"></colgroup>
+                                    <colgroup span="2"></colgroup>
+                                    <thead>
+                                        <tr>
+                                            <th scope="colgroup" colspan="2" data-i18n-zh="Leader 单音白键"
+                                                data-i18n-en="Leader White Keys">Leader 单音白键</th>
+                                            <th scope="colgroup" colspan="2" data-i18n-zh="Leader 单音黑键"
+                                                data-i18n-en="Leader Black Keys">Leader 单音黑键</th>
+                                        </tr>
+                                        <tr>
+                                            <th scope="col" data-i18n-zh="代码" data-i18n-en="Code">代码</th>
+                                            <th scope="col" data-i18n-zh="频率 (Hz)" data-i18n-en="Frequency (Hz)">频率 (Hz)
+                                            </th>
+                                            <th scope="col" data-i18n-zh="代码" data-i18n-en="Code">代码</th>
+                                            <th scope="col" data-i18n-zh="频率 (Hz)" data-i18n-en="Frequency (Hz)">频率 (Hz)
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="audio-frequency-reference"></tbody>
+                                </table>
+                            </div>
+                        </section>
+                        <section class="mb-6">
+                            <h2 class="text-2xl font-bold mb-2 text-gray-900" data-i18n-zh="标准频谱"
+                                data-i18n-en="Standard Tone Sequences">标准频谱</h2>
+                            <p class="text-sm leading-6 text-gray-600 max-w-3xl"
+                                data-i18n-zh="音符按从左到右、从上到下的顺序显示代码和时长。复制后可直接粘贴到表格中。"
+                                data-i18n-en="Note codes and durations appear in order from left to right, then top to bottom. Paste copied sequences directly into a spreadsheet.">
+                                音符按从左到右、从上到下的顺序显示代码和时长。复制后可直接粘贴到表格中。</p>
+                        </section>
+                        <div id="buzzer-library"></div>
+                    </div>
+                    <p id="audio-status" class="sr-only" role="status"></p>
+                </div>
+                <footer class="pt-10 pb-16 text-center text-gray-400 text-sm">
+                    <p class="font-light">&copy; 2026 Haier UX Design Lab. Internal Confidential.</p>
+                </footer>
+            </div>
+        </main>
+    </div>
+    <script src="leader-nav.js"></script>
+    <script>
+        // ===== 语言切换（与材质页一致） =====
+        (function () {
+            const langBtn = document.getElementById('lang-toggle');
+            const langLabel = document.getElementById('lang-label');
+            let currentLang = 'zh';
+            function updateLanguage(lang) {
+                currentLang = lang;
+                document.querySelectorAll('[data-i18n-zh][data-i18n-en]').forEach(el => {
+                    const text = el.getAttribute(`data-i18n-${lang}`);
+                    if (text) el.textContent = text;
+                });
+                langLabel.textContent = lang === 'zh' ? 'EN' : '中文';
+                localStorage.setItem('leader-guideline-language', lang);
+                document.dispatchEvent(new CustomEvent('leader-language-change', { detail: { lang } }));
+                langBtn.setAttribute('data-lang', lang);
+                document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+                document.title = lang === 'zh' ? 'Leader Design | 音效' : 'Leader Design | Audio';
+            }
+            langBtn.addEventListener('click', () => updateLanguage(currentLang === 'zh' ? 'en' : 'zh'));
+            updateLanguage(localStorage.getItem('leader-guideline-language') || 'zh');
+        })();
+    </script>
+    <script src="audio-b64.js"></script>
+    <script src="audio.js"></script>
+</body>
+
+</html>

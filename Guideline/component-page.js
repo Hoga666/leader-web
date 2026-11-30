@@ -19,12 +19,13 @@ const COMPONENT_PAGES = {
   'component_avatar.html': ['3.5.3', '头像', 'Avatar', '代表用户、家庭或设备身份。图片不可用时使用稳定的文字或图标占位。', 'Represents a person, household, or device identity. Use a stable text or icon fallback when imagery is unavailable.'],
   'component_image.html': ['3.5.4', '图片轮播', 'Image Carousel', '用于识别设备、呈现场景与说明操作。', 'Identify appliances, illustrate contexts, and explain tasks.'],
   'component_badge.html': ['3.5.5', '徽标', 'Badge', '以紧凑形式表达计数或短状态。内容应简短，不将关键告警仅依赖颜色表达。', 'Expresses a count or short status compactly. Keep content brief and never communicate critical alerts by color alone.'],
-  'component_dialog_modal.html': ['3.6.1', '对话框', 'Dialog / Modal', '用于需要用户立即关注或确认的短任务。避免嵌套弹窗，并始终提供明确退出路径。', 'Use for short tasks that require immediate attention or confirmation. Avoid nested dialogs and always provide a clear exit.'],
-  'component_bottom_sheet.html': ['3.6.2', '抽屉', 'Bottom Sheet', '从屏幕底部呈现补充操作或内容，适合触控场景。保留背景上下文并支持清晰关闭。', 'Presents supporting actions or content from the bottom on touch devices. Preserve context and provide a clear dismiss path.'],
-  'component_snackbar_toast.html': ['3.6.3', '消息提示', 'Snackbar / Toast', '反馈已发生的非阻断结果。信息简短、停留时间足够，重要操作不应只存在于轻提示中。', 'Confirms non-blocking outcomes. Keep messages brief and visible long enough; never place essential actions only in a toast.'],
-  'component_tooltip.html': ['3.6.4', '弹窗', 'Tooltip', '补充解释图标或陌生控件。不可承载完成任务所必需的信息，并支持键盘与触控访问。', 'Explains icons or unfamiliar controls. Do not place task-critical information in tooltips; support keyboard and touch access.'],
+  'component_global_message.html': ['3.6.1', '全局提示', 'Global Message', '对操作结果或系统状态提供简短反馈，在保持当前任务连续的同时，让用户明确发生了什么。', 'Give brief feedback about an action or system state so people understand what happened while staying in their task.'],
+  'component_dialog_modal.html': ['3.6.4', '弹窗', 'Dialog', '用于需要用户立即关注或确认的短任务。避免嵌套弹窗，并始终提供明确退出路径。', 'Use for short tasks that require immediate attention or confirmation. Avoid nested dialogs and always provide a clear exit.'],
+  'component_drawer.html': ['3.6.2', '抽屉', 'Drawer', '从屏幕边缘呈现补充操作或内容，保留当前任务上下文并支持清晰关闭。', 'Presents supporting actions or content from the screen edge, preserving context and providing a clear dismiss path.'],
+  'component_notification.html': ['3.6.3', '通知提醒', 'Notification', '在系统层面告知用户发生的事件，可包含多个条目与处理入口，不打断当前任务。', 'Informs users about system events with multiple entries and actions without interrupting the current task.'],
   'component_progress_indicator.html': ['3.6.5', '进度条', 'Progress Indicator', '表达等待、加载或任务进度。可测量时显示确定进度，不可测量时使用非确定状态。', 'Communicates waiting, loading, or task progress. Show determinate progress when measurable and indeterminate progress otherwise.'],
 };
+
 
 /* =========================================================
    推荐 / 避免 列表：绿圈对钩 / 红圈叉号
@@ -1249,9 +1250,22 @@ function renderComponentPage() {
   const file = (window.location.pathname.split('/').pop() || '').split('?')[0].split('#')[0] || 'component_text_field.html';
   const item = COMPONENT_PAGES[file];
   const root = document.getElementById('component-page');
-  if (!item || !root) return;
-  const [, zh, en, zhDescription, enDescription] = item;
+  if (!root) return;
+
   const language = localStorage.getItem('leader-guideline-language') || localStorage.getItem('haier-guideline-language') || 'zh';
+
+  // 未登记的页面：只要有外挂扩展就直接渲染，避免整页空白
+  if (!item) {
+    if (window.__leaderComponentExtensions && window.__leaderComponentExtensions(file, root, language)) return;
+    if (window.__leaderSingleExtensions && window.__leaderSingleExtensions[file]) {
+      window.__leaderSingleExtensions[file](root, language);
+      return;
+    }
+    console.warn('[component-page] 未登记的页面：', file);
+    return;
+  }
+
+  const [, zh, en, zhDescription, enDescription] = item;
   const text = language === 'zh'
     ? { title: zh, description: zhDescription, overview: '基础规范', status: '状态规范', usage: '使用原则', anatomy: '组成结构', statusText: '默认、悬停、聚焦、按下、禁用与错误状态需使用一致的视觉语言，并满足键盘与触控可达性。', usageText: '先确认组件是否匹配用户任务，再定义内容、行为与边界条件。避免用视觉变体修补错误的信息结构。', anatomyText: '名称、内容区域、交互热区与反馈层应保持职责清晰；跨设备适配时优先保持语义和操作顺序。' }
     : { title: en, description: enDescription, overview: 'Foundation', status: 'States', usage: 'Usage', anatomy: 'Anatomy', statusText: 'Use a consistent visual language for default, hover, focus, pressed, disabled, and error states, with keyboard and touch accessibility.', usageText: 'Confirm the component matches the user task before defining content, behavior, and boundaries. Do not use visual variants to patch weak information structure.', anatomyText: 'Keep labels, content, touch targets, and feedback layers distinct. Preserve meaning and action order when adapting across devices.' };

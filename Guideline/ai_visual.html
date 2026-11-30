@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n-zh="Leader Design | AI 视觉标准" data-i18n-en="Leader Design | AI Visual Standards">Leader Design | AI 视觉标准</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --brand-primary:#EC6443; --brand-light:#FFE5E0; --brand-dark:#C4512F; --text-main:#1D1D1F; --text-secondary:#86868B; --glass-bg:rgba(255,255,255,.68); --glass-border:rgba(255,255,255,.5); }
+        body { font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; background:#F5F7FA; color:var(--text-main); overflow:hidden; height:100vh; }
+        .aura-background { position:fixed; inset:0; z-index:-1; overflow:hidden; background:#f4f4f4; }
+        .aura-blob { position:absolute; opacity:.6; background:radial-gradient(closest-side,#e6e6e6 0%,rgba(230,230,230,.65) 45%,rgba(230,230,230,0) 100%); }
+        .aura-blob-1 { top:-10%; left:-10%; width:50vw; height:50vw; }
+        .aura-blob-2 { bottom:-20%; right:-10%; width:60vw; height:60vw; }
+        .aura-blob-3 { top:40%; left:60%; width:40vw; height:40vw; }
+        .glass-panel { background:var(--glass-bg); border:1px solid var(--glass-border); box-shadow:0 8px 32px rgba(0,0,0,.04); border-radius:40px !important; }
+        #sidebar, #sidebar.glass-panel { background:var(--glass-bg) !important; border-radius:0 !important; }
+        .leader-logo-container { display:flex; align-items:center; justify-content:center; background-color:#EC6443; color:white; font-family:Arial,Helvetica,sans-serif; font-weight:bold; border-radius:8px; }
+        .lang-btn { transition:all .2s ease; cursor:pointer; }
+        .lang-btn:hover { background:rgba(0,0,0,.05); }
+        * { scrollbar-width:thin; scrollbar-color:rgba(0,0,0,.10) transparent; }
+        *::-webkit-scrollbar { width:5px; height:5px; }
+        *::-webkit-scrollbar-thumb { background:rgba(0,0,0,.10); border-radius:10px; }
+    </style>
+</head>
+<body class="antialiased">
+    <div class="aura-background"><div class="aura-blob aura-blob-1"></div><div class="aura-blob aura-blob-2"></div><div class="aura-blob aura-blob-3"></div></div>
+    <header class="md:hidden glass-panel rounded-none fixed top-0 w-full z-50 p-4 flex justify-between items-center">
+        <div class="flex items-center">
+            <div class="leader-logo-container w-10 h-10 mr-3 text-[14px]">Leader</div>
+            <h1 class="font-bold text-lg">Leader Design</h1>
+        </div>
+        <button id="mobile-menu-btn" class="p-2 bg-black/5 rounded-lg" aria-label="打开目录">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+    </header>
+    <div class="flex h-screen pt-16 md:pt-0">
+        <aside id="sidebar" class="hidden md:flex flex-col w-72 h-full fixed top-0 left-0 glass-panel rounded-none border-r border-white/50 z-40 overflow-y-auto" aria-label="Leader Design 设计规范导航" aria-hidden="true"></aside>
+        <div id="sidebar-backdrop" class="fixed inset-0 bg-black/20 z-30 hidden md:hidden" aria-hidden="true"></div>
+        <main class="flex-1 md:ml-72 p-6 md:p-10 lg:p-12 overflow-y-auto h-full scroll-smooth" id="main-content">
+            <div class="max-w-[1200px] mx-auto pb-24">
+                <div class="hidden md:flex items-center justify-between mb-8">
+                    <a href="leader_os_design_system.html" class="px-4 py-2 bg-white/50 hover:bg-white/90 rounded-full transition-colors flex items-center text-gray-700 shadow-sm border border-gray-200/50">
+                        <span class="text-sm font-semibold" data-i18n-zh="返回主页" data-i18n-en="Back to Home">返回主页</span>
+                    </a>
+                    <button id="lang-toggle" class="lang-btn px-4 py-2 bg-white/50 hover:bg-white/90 rounded-full transition-colors flex items-center text-gray-700 shadow-sm border border-gray-200/50 text-sm font-semibold" data-lang="zh">
+                        <span id="lang-label">EN</span>
+                    </button>
+                </div>
+                <div id="ai-visual-page"></div>
+                <footer class="pt-10 pb-16 text-center text-gray-400 text-sm">
+                    <p class="font-light">&copy; 2026 Haier UX Design Lab. Internal Confidential.</p>
+                </footer>
+            </div>
+        </main>
+    </div>
+    <script src="leader-nav.js"></script>
+    <script>
+        (function() {
+            const langBtn = document.getElementById('lang-toggle');
+            const langLabel = document.getElementById('lang-label');
+            let currentLang = 'zh';
+            function updateLanguage(lang) {
+                currentLang = lang;
+                document.querySelectorAll('[data-i18n-zh][data-i18n-en]').forEach(el => {
+                    const text = el.getAttribute(`data-i18n-${lang}`);
+                    if (text) el.textContent = text;
+                });
+                langLabel.textContent = lang === 'zh' ? 'EN' : '中文';
+                localStorage.setItem('leader-guideline-language', lang);
+                document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+                document.title = lang === 'zh' ? 'Leader Design | AI 视觉标准' : 'Leader Design | AI Visual Standards';
+                document.dispatchEvent(new CustomEvent('leader-language-change', { detail: { lang } }));
+            }
+            langBtn.addEventListener('click', () => updateLanguage(currentLang === 'zh' ? 'en' : 'zh'));
+            updateLanguage(localStorage.getItem('leader-guideline-language') || 'zh');
+        })();
+    </script>
+    <script src="ai_visual.js"></script>
+</body>
+</html>

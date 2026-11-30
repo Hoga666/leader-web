@@ -57,11 +57,11 @@ const LEADER_NAV_GROUPS = [
       { label: '头像', href: 'component_avatar.html', page: 'component_avatar.html', child: true },
       { label: '图片轮播', href: 'component_image.html', page: 'component_image.html', child: true },
       { label: '徽标', href: 'component_badge.html', page: 'component_badge.html', child: true },
-      { label: '3.6 反馈与浮层', id: 'components-feedback', disabled: true },
-      { label: '对话框', href: 'component_dialog_modal.html', page: 'component_dialog_modal.html', child: true },
+      { label: '3.6 反馈', id: 'components-feedback', disabled: true },
+      { label: '全局提示', href: 'component_global_message.html', page: 'component_global_message.html', child: true },
       { label: '抽屉', href: 'component_drawer.html', page: 'component_drawer.html', child: true },
-      { label: '消息提示', href: 'component_snackbar_toast.html', page: 'component_snackbar_toast.html', child: true },
-      { label: '弹窗', href: 'component_tooltip.html', page: 'component_tooltip.html', child: true },
+      { label: '通知提醒', href: 'component_notification.html', page: 'component_notification.html', child: true },
+      { label: '弹窗', href: 'component_dialog_modal.html', page: 'component_dialog_modal.html', child: true },
       { label: '进度条', href: 'component_progress_indicator.html', page: 'component_progress_indicator.html', child: true },
     ],
   },
@@ -71,49 +71,29 @@ const LEADER_NAV_GROUPS = [
     items: [
       { label: '4.1 TFT 屏幕', href: 'hardware_tft.html', page: 'hardware_tft.html', id: 'hw-tft' },
       { label: '4.2 LED 屏幕', href: 'hardware_led.html', page: 'hardware_led.html', id: 'hw-led' },
-      { label: '4.3 其它屏幕形态', href: 'hardware_other.html', page: 'hardware_other.html', id: 'hw-other' },
-    ],
-  },
-  {
-    id: 'motion',
-    label: '5. 动效 Motion',
-    items: [
-      { label: '5.1 背景动效', href: 'motion.html#motion-bg', id: 'motion-bg' },
-      { label: '5.2 转场 Transitions', href: 'motion.html#motion-transitions', id: 'motion-transitions' },
-      { label: '5.3 微交互', href: 'motion.html#motion-micro', id: 'motion-micro' },
     ],
   },
   {
     id: 'sensory',
-    label: '多感官交互 Sensory',
+    label: '5. 多感官交互 Sensory',
     items: [
-      { label: '灯光 Lighting', href: 'lighting.html', page: 'lighting.html', id: 'sensory-lighting' },
-      { label: '触摸 Touch', href: 'touch.html', page: 'touch.html', id: 'sensory-touch' },
-      { label: '音效 Audio', href: 'audio.html', page: 'audio.html', id: 'sensory-audio' },
+      { label: '5.1 灯光', href: 'lighting.html', page: 'lighting.html', id: 'sensory-lighting' },
+      { label: '5.2 音效', href: 'audio.html', page: 'audio.html', id: 'sensory-audio' },
     ],
   },
   {
     id: 'ai',
-    label: '7. AI',
+    label: '6. AI',
     items: [
-      { label: '7.1 AI 视觉标准', href: 'ai.html#ai-visual', id: 'ai-visual' },
-      { label: '7.2 AI 使用标准', href: 'ai.html#ai-usage', id: 'ai-usage' },
-    ],
-  },
-  {
-    id: 'assets',
-    label: '8. 资产与推行 Assets',
-    items: [
-      { label: '8.1 强制规范标准', href: 'assets.html#assets-strict', id: 'assets-strict' },
-      { label: '8.2 UT数据推导与沉淀', href: 'assets.html#assets-ut', id: 'assets-ut' },
-      { label: '8.3 Figma资产授权', href: 'assets.html#assets-figma', id: 'assets-figma' },
-      { label: '8.4 统一度验收机制', href: 'assets.html#assets-qa', id: 'assets-qa' },
+      { label: '6.1 AI 使用标准', href: 'ai_usage.html', page: 'ai_usage.html', id: 'ai_usage' },
+      { label: '6.2 AI 视觉标准', href: 'ai_visual.html', page: 'ai_visual.html', id: 'ai_visual' },
     ],
   },
 ];
 
 const LEADER_NAV_STANDALONE_ITEMS = [
-  { label: '9. 更新日志 Log', href: 'changelog.html#changelog', id: 'changelog', standalone: true },
+  { label: '7. 资产与推行 Assets', href: 'assets.html', id: 'assets', standalone: true },
+  { label: '8. 更新日志 Log', href: 'changelog.html#changelog', id: 'changelog', standalone: true },
 ];
 
 const LEADER_NAV_LABEL_EN = {
@@ -158,33 +138,23 @@ const LEADER_NAV_LABEL_EN = {
   '头像': 'Avatar',
   '图片轮播': 'Image Carousel',
   '徽标': 'Badge',
-  '3.6 反馈与浮层': '3.6 Feedback & Overlays',
-  '对话框': 'Dialog',
+  '3.6 反馈': '3.6 Feedback',
+  '全局提示': 'Global Message',
   '抽屉': 'Drawer',
-  '消息提示': 'Message / Toast',
-  '弹窗': 'Popup',
+  '通知提醒': 'Notification',
+  '弹窗': 'Dialog',
   '进度条': 'Progress Bar',
   '4. 硬件 Hardware': '4. Hardware',
   '4.1 TFT 屏幕': '4.1 TFT Screens',
   '4.2 LED 屏幕': '4.2 LED Screens',
-  '4.3 其它屏幕形态': '4.3 Other Screens',
-  '5. 动效 Motion': '5. Motion',
-  '5.1 背景动效': '5.1 Background Motion',
-  '5.2 转场 Transitions': '5.2 Transitions',
-  '5.3 微交互': '5.3 Micro-interactions',
-  '多感官交互 Sensory': 'Sensory Interaction',
-  '灯光 Lighting': 'Lighting',
-  '触摸 Touch': 'Touch',
-  '音效 Audio': 'Audio',
-  '7. AI': '7. AI',
-  '7.1 AI 视觉标准': '7.1 AI Visual Standards',
-  '7.2 AI 使用标准': '7.2 AI Usage Guidelines',
-  '8. 资产与推行 Assets': '8. Assets & Governance',
-  '8.1 强制规范标准': '8.1 Mandatory Standards',
-  '8.2 UT数据推导与沉淀': '8.2 UT Data Derivation',
-  '8.3 Figma资产授权': '8.3 Figma Assets',
-  '8.4 统一度验收机制': '8.4 Consistency QA',
-  '9. 更新日志 Log': '9. Changelog',
+  '5. 多感官交互 Sensory': '5. Sensory Interaction',
+  '5.1 灯光': '5.1 Lighting',
+  '5.2 音效': '5.2 Audio',
+  '6. AI': '6. AI',
+  '6.1 AI 使用标准': '6.1 AI Usage Guidelines',
+  '6.2 AI 视觉标准': '6.2 AI Visual Standards',
+  '7. 资产与推行 Assets': '7. Assets & Governance',
+  '8. 更新日志 Log': '8. Changelog',
 };
 
 const PUBLISHED_PAGES = new Set([
@@ -210,11 +180,9 @@ const PUBLISHED_PAGES = new Set([
   'component_checkbox.html',
   'component_wheel_picker.html',
   'component_text_field.html',
-  'component_dropdown_select.html',
   'component_slider.html',
   'component_keyboard.html',
   'component_menu.html',
-  'component_app_bar.html',
   'component_navigation.html',
   'component_tabs.html',
   'component_breadcrumbs.html',
@@ -225,11 +193,19 @@ const PUBLISHED_PAGES = new Set([
   'component_avatar.html',
   'component_image.html',
   'component_badge.html',
+  'component_global_message.html',
+  'component_drawer.html',
+  'component_notification.html',
   'component_dialog_modal.html',
-  'component_bottom_sheet.html',
-  'component_snackbar_toast.html',
-  'component_tooltip.html',
   'component_progress_indicator.html',
+  'hardware_tft.html',
+  'hardware_led.html',
+  'lighting.html',
+  'audio.html',
+  'ai_usage.html',
+  'ai_visual.html',
+  'assets.html',
+  'changelog.html',
 ]);
 
 function initNavigationGate() {
@@ -313,8 +289,7 @@ function normalizeNavPage(page) {
   const backdrop = document.getElementById('sidebar-backdrop');
   if (!sidebar) return;
   const currentPage = normalizeNavPage(window.location.pathname.split('/').pop() || 'leader_os_design_system.html');
-  
-  // ★★★ 关键改动：移除首页强制中文，统一读取存储的语言 ★★★
+
   let currentLanguage = readNavSetting('leader-guideline-language') || 'zh';
 
   const stripNavNumber = (label) => label.replace(/^\d+(?:\.\d+)*\.?\s*/, '').trim();
@@ -460,11 +435,9 @@ function normalizeNavPage(page) {
   window.addEventListener('resize', () => setMenuOpen(false));
   setMenuOpen(false);
 
-  // ★★★ 核心改动：监听语言切换，实时更新侧边栏所有文字 ★★★
   document.addEventListener('leader-language-change', function (e) {
     const lang = e.detail && e.detail.lang ? e.detail.lang : 'zh';
     currentLanguage = lang;
-    // 更新所有带 data-label-zh / data-label-en 的元素
     sidebar.querySelectorAll('[data-label-zh][data-label-en]').forEach(function (el) {
       const zh = el.getAttribute('data-label-zh');
       const en = el.getAttribute('data-label-en');
