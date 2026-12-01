@@ -144,10 +144,10 @@ function renderMenuGuideline(language) {
           <p class="text-sm text-gray-500">${zh ? '适用于层级清晰、需要持续显示当前位置的侧边导航。' : 'For hierarchical navigation where the current location remains visible.'}</p>
         </div>
         <div class="grid grid-cols-2 gap-4">
-          <div class="rounded-[40px] border border-gray-200 bg-white/70 p-4">
+          <div class="rounded-[40px] border border-gray-200 bg-[#eeeeee] p-4">
             <img src="leader-assets/examples/component/menu/horizontal.png" alt="${zh ? '横向菜单浅色模式' : 'Horizontal menu light mode'}" class="mx-auto block h-auto w-full">
           </div>
-          <div class="rounded-[40px] border border-gray-200 bg-white/70 p-4">
+          <div class="rounded-[40px] border border-gray-200 bg-[#eeeeee] p-4">
             <img src="leader-assets/examples/component/menu/horizontal-dark.png" alt="${zh ? '横向菜单深色模式' : 'Horizontal menu dark mode'}" class="mx-auto block h-auto w-full">
           </div>
         </div>
@@ -161,10 +161,10 @@ function renderMenuGuideline(language) {
           <p class="text-sm text-gray-500">${zh ? '适用于数量少且稳定的一级入口，使用底部指示线标记当前位置。' : 'For a small, stable set of primary destinations, with a bottom line indicating location.'}</p>
         </div>
         <div class="grid grid-cols-2 gap-4">
-          <div class="rounded-[40px] border border-gray-200 bg-white/70 p-4">
+          <div class="rounded-[40px] border border-gray-200 bg-[#eeeeee] p-4">
             <img src="leader-assets/examples/component/menu/vertical.png" alt="${zh ? '竖向菜单浅色模式' : 'Vertical menu light mode'}" class="mx-auto block h-auto w-full">
           </div>
-          <div class="rounded-[40px] border border-gray-200 bg-white/70 p-4">
+          <div class="rounded-[40px] border border-gray-200 bg-[#eeeeee] p-4">
             <img src="leader-assets/examples/component/menu/vertical-dark.png" alt="${zh ? '竖向菜单深色模式' : 'Vertical menu dark mode'}" class="mx-auto block h-auto w-full">
           </div>
         </div>
